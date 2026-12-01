@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/prerender.mjs",
     "docker:build": "docker compose build tigrcorn-com",
     "check": "npm run lint",
     "preview": "vite preview",
@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
+    "@mdwrk/structured-data": "0.3.0",
     "@tailwindcss/vite": "^4.1.14",
     "@types/prismjs": "^1.26.6",
     "@vitejs/plugin-react": "^5.0.4",
