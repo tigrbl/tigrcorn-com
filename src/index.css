@@ -9,6 +9,7 @@
   /* Bento Grid precise color overrides */
   --color-slate-950: #0C0C0C; /* primary velvet black */
   --color-slate-900: #0F0F0F; /* slightly darker nav / header */
+  --color-slate-850: #1b1b1b;
   --color-slate-800: #151515; /* bento card matte black */
   --color-slate-700: #1E1E1E; /* lighter card interactive state */
   --color-slate-600: #262626;
