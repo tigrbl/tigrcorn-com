@@ -36,11 +36,13 @@ export default function Header({ currentPath, onNavigate }: HeaderProps) {
               className="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-orange-500 rounded-md p-1"
               aria-label="Tigrcorn home"
             >
-              {/* Tigrcorn branding mark: orange/amber glowing double-accent */}
-              <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 shadow-lg shadow-orange-500/20 text-white font-black overflow-hidden border border-orange-400">
-                <span className="text-lg tracking-tighter leading-none select-none">TC</span>
-                <div className="absolute top-0 right-0 h-2 w-2 rounded-full bg-amber-300 animate-pulse"></div>
-              </div>
+              <img
+                src="/assets/brand/tigrcorn/tigrcorn-site-mark.png"
+                alt=""
+                width={36}
+                height={36}
+                className="h-9 w-9 shrink-0 rounded-md"
+              />
               <div className="flex flex-col">
                 <span className="text-lg font-bold tracking-tight text-white leading-tight">Tigrcorn</span>
                 <span className="text-[10px] font-mono text-orange-400 tracking-wider uppercase leading-none font-semibold">ASGI3 Web Server</span>
