@@ -37,7 +37,7 @@ export default function Header({ currentPath, onNavigate }: HeaderProps) {
               aria-label="Tigrcorn home"
             >
               <img
-                src="/assets/brand/tigrcorn/tigrcorn-site-mark.png"
+                src="/assets/brand/tigrcorn/tigrcorn-site-mark.png?v=2"
                 alt=""
                 width={36}
                 height={36}
