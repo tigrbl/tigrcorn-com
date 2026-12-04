@@ -320,34 +320,48 @@ export const hybridTlsArticlePath = '/articles/hybrid-tls-tcp-quic';
 export const articles: Article[] = [
   {
     slug: 'hybrid-tls-tcp-quic',
-    title: 'How Tigrcorn added post-quantum key agreement to TCP and QUIC',
+    title: "Tigrcorn 0.3.20 brings hybrid post-quantum TLS to TCP and QUIC",
     date: '2026-12-04',
     category: 'operation',
     author: 'Tigrcorn Project',
     readTime: '4 min read',
-    excerpt: 'Tigrcorn added the TLS 1.3 hybrid group X25519MLKEM768 to its native TCP and QUIC listeners. See the OpenSSL test results and what to verify before rollout.',
-    content: `Tigrcorn adds X25519MLKEM768 to the package-owned TLS 1.3 handshake used by its native TCP and QUIC listeners. The change merged on December 4, 2026. It is in the development branch. The published 0.3.19 release predates it.
+    excerpt: 'Tigrcorn 0.3.20 brings X25519MLKEM768 to TCP and QUIC. See what the hybrid handshake does, how it was verified, and what to check before rollout.',
+    content: `Tigrcorn 0.3.20 adds \`X25519MLKEM768\` to its native TCP and QUIC listeners. The group combines classical X25519 with NIST-standardized ML-KEM-768 so compatible clients can establish traffic keys with a post-quantum component. Classical clients can still connect using a shared classical group. The implementation landed in PR #63 and shipped on December 4, 2026.
+
+Install the stable release with its ML-KEM dependency.
+
+\`\`\`sh
+python -m pip install 'tigrcorn[tls-pqc]==0.3.20'
+\`\`\`
 
 ## Two key exchanges in one handshake
-The \`X25519MLKEM768\` group combines classical X25519 with NIST's ML-KEM-768. Both endpoints compute an X25519 shared secret. The client sends an ML-KEM encapsulation key, the server returns a ciphertext, and the client decapsulates it to recover the second shared secret. TLS combines both results in its key schedule.
-The hybrid design aims to preserve key-agreement security if either component holds up. Certificate authentication is a separate part of TLS. A server can authenticate with a trusted RSA certificate and negotiate hybrid key agreement in the same connection.
 
-## What changed in Tigrcorn
-The shared TCP and QUIC handshake now handles RFC 10024 key-share encoding, group negotiation, share-length validation, and retry. The development branch declares the compatible cryptography backend in the \`tls-pqc\` extra. Classical groups remain available for compatible peers.
-The TLS endpoint matters in a proxy deployment. When an edge passes encrypted QUIC packets to Tigrcorn, Tigrcorn negotiates key agreement for that connection. The edge can still terminate ordinary HTTPS over TCP on a separate path.
+Both endpoints compute an X25519 shared secret. The client also sends an ML-KEM public key. The server uses that key to produce a second shared secret and a ciphertext, then sends the ciphertext back to the client. The client recovers the same second secret with its private key. TLS feeds both secrets into its key schedule to derive the traffic keys. The hybrid design aims to preserve key-agreement security if either component remains secure.
 
-## What the tests showed
-OpenSSL 3.5.9 completed hybrid and classical TCP handshakes with Tigrcorn and returned HTTP 200. On QUIC, the ServerHello selected \`X25519MLKEM768\` for the hybrid client and \`X25519\` for the classical client. The merged PR also passed its Python and Node WebTransport peer-probe checks.
+The site certificate handles server authentication. A server can present its existing browser-trusted RSA certificate and negotiate hybrid key agreement in the same connection. That lets operators address the risk of someone recording traffic today to try to decrypt it later while public certificate issuers and browsers prepare for post-quantum signatures.
 
-## What to verify before rollout
-Validate the certificate and inspect the negotiated group on each transport. Then exercise the actual application traffic, including the WebTransport session and its messages if you serve them. Repeat with a classical-only client and test rollback in staging. Each check answers a different question about the deployment you will put into production.`,
+## What Tigrcorn changed and verified
+
+Tigrcorn uses the same TLS handshake implementation for its native TCP and QUIC paths. PR #63 adds hybrid key-share encoding, negotiation, validation, and retry handling to that shared code. It uses the ML-KEM implementation supplied by Python's \`cryptography\` package.
+
+In controlled OpenSSL tests against Tigrcorn, TCP completed both hybrid and classical handshakes and returned HTTP 200. The QUIC ServerHello showed \`X25519MLKEM768\` for a hybrid-only offer and \`X25519\` for a classical-only offer. We reproduced that result from the published development wheels. For stable \`0.3.20\`, we verified all 16 Python distributions on PyPI, matched all 32 wheel and source archive hashes to the GitHub build, and initialized ML-KEM in a clean PyPI installation.
+
+## What operators should verify on their own edge
+
+A live presentation app illustrates why the TLS termination point matters. A reverse proxy can serve the page over HTTPS and pass QUIC packets through to Tigrcorn, which terminates TLS for WebTransport. Each listener negotiates its own key agreement group. A hybrid result on the HTTPS connection tells you about the page request. The encrypted media and control streams need their own QUIC verification.
+
+For a staging rollout, verify the certificate and the selected group at the listener that completes TLS. Then exercise the real application path, check a classical-only client, and roll back to the previous build. A passing handshake establishes key agreement. Successfully delivering application traffic establishes that the deployment works.`,
     sources: [
-      { label: 'Tigrcorn PR #63 and merged implementation', href: 'https://github.com/tigrbl/tigrcorn/pull/63' },
-      { label: 'OpenSSL TCP and QUIC interoperability trace', href: 'https://github.com/tigrbl/tigrcorn/blob/5318fd2962d95d0d55dd28c4840e8dc2509fb1b0/.ssot/evidence/runtime/tigrcorn-pqc-interop.log' },
-      { label: 'PR validation run', href: 'https://github.com/tigrbl/tigrcorn/actions/runs/47318815741' },
-      { label: 'RFC 10024: Hybrid key agreement for TLS 1.3', href: 'https://datatracker.ietf.org/doc/html/rfc10024' },
-      { label: 'NIST FIPS 203: ML-KEM', href: 'https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf' },
-      { label: 'Tigrcorn package releases on PyPI', href: 'https://pypi.org/project/tigrcorn/' },
+      { label: "Tigrcorn 0.3.20 release", href: "https://github.com/tigrbl/tigrcorn/releases/tag/tigrcorn%3D%3D0.3.20" },
+      { label: "PR #63", href: "https://github.com/tigrbl/tigrcorn/pull/63" },
+      { label: "Stable release on PyPI", href: "https://pypi.org/project/tigrcorn/0.3.20/" },
+      { label: "RFC 10024", href: "https://datatracker.ietf.org/doc/html/rfc10024" },
+      { label: "NIST FIPS 203", href: "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf" },
+      { label: "TLS 1.3", href: "https://www.rfc-editor.org/rfc/rfc8446.html" },
+      { label: "Let's Encrypt's post-quantum certificate roadmap", href: "https://letsencrypt.org/2026/12/03/crypto-algorithms.html" },
+      { label: "Merged implementation", href: "https://github.com/tigrbl/tigrcorn/pull/63/files" },
+      { label: "Interop evidence", href: "https://github.com/tigrbl/tigrcorn/blob/5318fd2962d95d0d55dd28c4840e8dc2509fb1b0/.ssot/evidence/runtime/tigrcorn-pqc-interop.log" },
+      { label: "Stable publication run", href: "https://github.com/tigrbl/tigrcorn/actions/runs/47350480590" },
     ],
   },
   {

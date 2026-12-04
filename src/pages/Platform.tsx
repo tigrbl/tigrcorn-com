@@ -32,7 +32,7 @@ export default function Platform({ onNavigate }: PlatformProps) {
       <section aria-labelledby="hybrid-tls-title" className="rounded-xl border border-slate-800 bg-slate-950/40 p-6">
         <h2 id="hybrid-tls-title" className="text-lg font-bold text-white">Hybrid TLS 1.3 key agreement</h2>
         <p className="mt-2 max-w-2xl text-sm text-slate-300">
-          Tigrcorn’s development branch supports X25519MLKEM768 on native TCP and QUIC. Review the interoperability
+          Tigrcorn 0.3.20 supports X25519MLKEM768 on native TCP and QUIC. Review the interoperability
           evidence and what to test in your deployment.
         </p>
         <a href={hybridTlsArticlePath} onClick={(event) => handleLinkClick(event, hybridTlsArticlePath)}
