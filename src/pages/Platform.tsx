@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, ShieldCheck, Layers, Terminal, Server, Key, Cpu, Package } from 'lucide-react';
-import { components, stableRelease } from '../data';
+import { components, hybridTlsArticlePath, stableRelease } from '../data';
 
 interface PlatformProps {
   onNavigate: (path: string) => void;
@@ -27,6 +27,18 @@ export default function Platform({ onNavigate }: PlatformProps) {
         <p className="text-base text-slate-300 max-w-2xl leading-relaxed">
           Explore the runtime, security primitives, embedding APIs, and package modularity behind the Tigrcorn ASGI3 server ecosystem.
         </p>
+      </section>
+
+      <section aria-labelledby="hybrid-tls-title" className="rounded-xl border border-slate-800 bg-slate-950/40 p-6">
+        <h2 id="hybrid-tls-title" className="text-lg font-bold text-white">Hybrid TLS 1.3 key agreement</h2>
+        <p className="mt-2 max-w-2xl text-sm text-slate-300">
+          Tigrcorn’s development branch supports X25519MLKEM768 on native TCP and QUIC. Review the interoperability
+          evidence and what to test in your deployment.
+        </p>
+        <a href={hybridTlsArticlePath} onClick={(event) => handleLinkClick(event, hybridTlsArticlePath)}
+          className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-orange-400 hover:text-orange-300">
+          Read the hybrid TLS engineering note <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </a>
       </section>
 
       {/* 6 Capabilities Grid */}

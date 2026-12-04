@@ -200,6 +200,16 @@ export default function Articles({ currentPath, onNavigate }: ArticlesProps) {
             <div className="text-slate-300 leading-relaxed font-sans max-w-none">
               {renderArticleContent(activeArticle.content)}
             </div>
+            {activeArticle.sources && (
+              <section aria-labelledby="article-sources" className="space-y-3">
+                <h2 id="article-sources" className="text-base font-bold text-white">Sources and test evidence</h2>
+                <ul className="list-disc space-y-2 pl-5 text-sm text-orange-400">
+                  {activeArticle.sources.map(({ label, href }) => (
+                    <li key={href}><a href={href} className="underline underline-offset-2 hover:text-orange-300">{label}</a></li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             {/* Bottom Actions */}
             <div className="pt-6 border-t border-slate-900 flex items-center justify-between gap-4">

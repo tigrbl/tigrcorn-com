@@ -62,6 +62,7 @@ export interface Article {
   author: string;
   readTime: string;
   content: string;
+  sources?: { label: string; href: string }[];
 }
 
 export interface ArchitectureLayer {
