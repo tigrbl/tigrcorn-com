@@ -71,6 +71,11 @@ export default function Footer({ onNavigate }: FooterProps) {
                 </a>
               </li>
               <li>
+                <a href="/articles/" className="hover:text-white transition">
+                  Articles
+                </a>
+              </li>
+              <li>
                 <a href="/releases/" onClick={(e) => handleLinkClick(e, '/releases/')} className="hover:text-white transition">
                   Releases & Changelogs
                 </a>
@@ -101,13 +106,13 @@ export default function Footer({ onNavigate }: FooterProps) {
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© 2026 Tigrcorn Project. Built with professional precision and extreme protocol integrity.</p>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap justify-center gap-4">
             <a href="/articles/adopting-asgi3-migrating-to-tigrcorn" onClick={(e) => handleLinkClick(e, '/articles/adopting-asgi3-migrating-to-tigrcorn')} className="hover:text-slate-300 transition">
-              Migration Guide
+              ASGI3 Migration
             </a>
             <span>•</span>
             <a href="/articles/designing-mtls-and-trust-store-policies" onClick={(e) => handleLinkClick(e, '/articles/designing-mtls-and-trust-store-policies')} className="hover:text-slate-300 transition">
-              mTLS Guide
+              mTLS and Trust Stores
             </a>
             <span>•</span>
             <a href="/articles/optimizing-edge-static-assets" onClick={(e) => handleLinkClick(e, '/articles/optimizing-edge-static-assets')} className="hover:text-slate-300 transition">

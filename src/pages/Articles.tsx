@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Calendar, User, Clock, ArrowLeft, ChevronRight, FileText, Share2, Clipboard } from 'lucide-react';
+import { Calendar, User, Clock, ArrowLeft, ChevronRight, FileText, Share2, Clipboard } from 'lucide-react';
 import { articles } from '../data';
 import CopyableCode from '../components/CopyableCode';
 
@@ -155,11 +155,11 @@ export default function Articles({ currentPath, onNavigate }: ArticlesProps) {
             Home
           </a>
           <ChevronRight className="h-3.5 w-3.5" />
-          <a href="/releases/" onClick={(e) => { e.preventDefault(); onNavigate('/releases/'); }} className="hover:text-white transition">
-            Guides
+          <a href="/articles/" className="hover:text-white transition">
+            Articles
           </a>
           <ChevronRight className="h-3.5 w-3.5" />
-          <span className="text-slate-300 truncate max-w-[200px] sm:max-w-none">{activeArticle.title}</span>
+          <span aria-current="page" className="text-slate-300 truncate max-w-[200px] sm:max-w-none">{activeArticle.title}</span>
         </nav>
 
         {/* Article Grid Details */}
@@ -170,9 +170,6 @@ export default function Articles({ currentPath, onNavigate }: ArticlesProps) {
             
             {/* Header Area */}
             <div className="space-y-4 border-b border-slate-900 pb-5">
-              <span className="inline-flex px-2.5 py-0.5 rounded bg-orange-500/10 text-orange-400 border border-orange-500/20 text-[10px] font-mono uppercase font-bold tracking-wider select-none">
-                {activeArticle.category} GUIDE
-              </span>
               <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">
                 {activeArticle.title}
               </h1>
@@ -213,14 +210,13 @@ export default function Articles({ currentPath, onNavigate }: ArticlesProps) {
 
             {/* Bottom Actions */}
             <div className="pt-6 border-t border-slate-900 flex items-center justify-between gap-4">
-              <button
-                onClick={() => onNavigate('/')}
-                type="button"
+              <a
+                href="/articles/"
                 className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition"
               >
                 <ArrowLeft className="h-4 w-4" />
-                Back to Home
-              </button>
+                All articles
+              </a>
             </div>
 
           </article>
@@ -255,15 +251,11 @@ export default function Articles({ currentPath, onNavigate }: ArticlesProps) {
       
       {/* Index header */}
       <section className="space-y-3" aria-labelledby="articles-dir-title">
-        <div className="flex items-center gap-2 text-orange-500 font-mono text-xs font-semibold uppercase tracking-wide">
-          <BookOpen className="h-4.5 w-4.5" />
-          <span>Resource Guides</span>
-        </div>
         <h1 id="articles-dir-title" className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-          Implementation & Adoption Guides
+          Articles
         </h1>
         <p className="text-base text-slate-300 max-w-2xl leading-relaxed">
-          Read curated, code-backed engineering articles designed to help you migrate, configure, secure, and operate Tigrcorn servers in zero-trust mesh architectures.
+          Engineering articles on deploying, securing, and operating Tigrcorn.
         </p>
       </section>
 
@@ -272,28 +264,15 @@ export default function Articles({ currentPath, onNavigate }: ArticlesProps) {
         {articles.map((article) => (
           <div key={article.slug} className="bg-slate-950/40 border border-slate-850 hover:border-orange-500/30 rounded-2xl p-6 flex flex-col justify-between space-y-4 transition group">
             <div className="space-y-3">
-              <span className="inline-flex px-2 py-0.5 rounded bg-slate-900 text-orange-400 border border-slate-800 text-[10px] font-mono font-bold uppercase tracking-wide">
-                {article.category}
-              </span>
-              <h2 className="text-base font-bold text-white group-hover:text-orange-400 transition leading-tight line-clamp-2">
-                {article.title}
+              <h2 className="text-base font-bold text-white group-hover:text-orange-400 transition leading-tight">
+                <a href={`/articles/${article.slug}`}>{article.title}</a>
               </h2>
               <p className="text-xs text-slate-400 leading-relaxed line-clamp-3">
                 {article.excerpt}
               </p>
             </div>
 
-            <div className="pt-4 border-t border-slate-900 flex items-center justify-between gap-2 text-slate-500 text-xs">
-              <span className="font-medium font-mono">{article.readTime}</span>
-              <button
-                onClick={() => onNavigate(`/articles/${article.slug}`)}
-                type="button"
-                className="inline-flex items-center gap-1 font-bold text-orange-400 hover:text-orange-300 transition"
-              >
-                Read Guide
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
+            <p className="pt-4 border-t border-slate-900 text-slate-500 text-xs font-medium font-mono">{article.readTime}</p>
           </div>
         ))}
       </section>

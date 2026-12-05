@@ -23,19 +23,21 @@ const pages = {
   "/protocols/": ["Protocol Conformance Matrix — Tigrcorn", "Review protocol support and configuration for HTTP/1.1, HTTP/2, HTTP/3, QUIC, and WebSocket."],
   "/operations/": ["Operations Manual & Tuning — Tigrcorn", "Configure workers, proxy trust, and keep-alive using Tigrcorn deployment profiles."],
   "/proof/": ["Verifiable Product Proof & Conformance — Tigrcorn", "Review package coordinates, Python support, licensing, and certified boundaries."],
-  "/releases/": ["Release Archives & Changelogs — Tigrcorn", "Read Tigrcorn release notes and platform guides."],
+  "/articles/": ["Articles — Tigrcorn", "Read engineering articles about deploying, securing, and operating Tigrcorn."],
+  "/releases/": ["Release Archives & Changelogs — Tigrcorn", "Read Tigrcorn release notes and changelogs."],
 } as const;
 
 export const routes = [...Object.keys(pages), ...articles.map((article) => "/articles/" + article.slug)];
 
 export function normalizeRoute(path: string) {
-  return path.startsWith("/articles/") ? path.replace(/\/$/, "") : path.replace(/\/$/, "") + "/";
+  const basePath = path.replace(/\/$/, "");
+  return basePath.startsWith("/articles/") ? basePath : basePath + "/";
 }
 
 export function routeMetadata(path: string) {
   const article = articles.find((entry) => "/articles/" + entry.slug === path);
   const page = pages[path as keyof typeof pages];
-  const title = article ? article.title + " — Tigrcorn Guide" : page?.[0] || "Page Not Found — Tigrcorn";
+  const title = article ? article.title + " — Tigrcorn" : page?.[0] || "Page Not Found — Tigrcorn";
   const description = article?.excerpt || page?.[1] || "Browse Tigrcorn documentation and releases.";
   const canonical = origin + path;
   const orgId = origin + "/#organization";
@@ -56,9 +58,9 @@ export function routeMetadata(path: string) {
     );
   } else {
     const parents = [{ label: "Home", href: origin + "/" }];
-    if (article) parents.push({ label: "Releases & Guides", href: origin + "/releases/" });
+    if (article) parents.push({ label: "Articles", href: origin + "/articles/" });
     nodes.push(breadcrumbListSchema({ id: canonical + "#breadcrumbs", items: [
-      ...parents, { label: article?.title || title, href: canonical },
+      ...parents, { label: article?.title || (path === "/articles/" ? "Articles" : title), href: canonical },
     ] }));
   }
   if (article) {
